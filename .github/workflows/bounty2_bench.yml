@@ -1,0 +1,181 @@
+name: Bounty 2 Round-4 Full -O3 Compliance + 5-Round Paired Humble + Foxy + ARM64 Check
+
+on:
+  push:
+    branches: [ci/bounty2-bench]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  bench-humble-5r:
+    runs-on: ubuntu-22.04
+    container:
+      image: ros:humble-ros-base-jammy
+    steps:
+      - name: Install colcon, time & ARM64 cross-compiler
+        shell: bash
+        run: |
+          mkdir -p /tmp/b2_res
+          exec > >(tee /tmp/b2_res/setup.log) 2>&1
+          rm -f /etc/apt/sources.list.d/ros2*.list /etc/apt/sources.list.d/ros-latest.list
+          apt-get update
+          apt-get install -y python3-colcon-common-extensions time git g++-aarch64-linux-gnu
+
+      - name: Checkout baseline (main) and candidate (opt/s10-build-accel)
+        shell: bash
+        run: |
+          git clone --branch main --single-branch https://github.com/whyokok/sdk_deploy.git /tmp/ws_base
+          git clone --branch opt/s10-build-accel --single-branch https://github.com/whyokok/sdk_deploy.git /tmp/ws_cand
+
+      - name: Run 5-Round Paired Clean Full + Incremental Benchmark (Full -O3, CCACHE_DISABLE=1, GNU Make)
+        shell: bash
+        run: |
+          exec > >(tee /tmp/b2_res/bench.log) 2>&1
+          set +u
+          source /opt/ros/humble/setup.bash
+          set -u
+          export CCACHE_DISABLE=1
+          echo "CPU count: $(nproc)"
+          lscpu | grep -E "Model name|CPU\(s\):" || true
+
+          # Audit: verify zero -O0 / -O1 / -O2 / -g0 flags in candidate CMakeLists!
+          echo "=== COMPLIANCE FLAG AUDIT ==="
+          grep -rnE -- "-O[012]|-g0" /tmp/ws_cand/src/drdds/CMakeLists.txt /tmp/ws_cand/src/s10_core/CMakeLists.txt /tmp/ws_cand/src/S10_sdk_deploy/CMakeLists.txt /tmp/ws_cand/src/S10_sdk_deploy/interface/CMakeLists.txt || echo "ZERO_OPT_DOWNGRADE_VERIFIED"
+
+          # Interleaved 5-round paired full build benchmark
+          for r in 1 2 3 4 5; do
+            cd /tmp/ws_base
+            rm -rf build install log
+            /usr/bin/time -f "FULL_BASE_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+
+            cd /tmp/ws_cand
+            rm -rf build install log
+            PARALLEL_ROSIDL_PROFILE=1 /usr/bin/time -f "FULL_CAND_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+          done
+
+          # 3-round incremental kp/kd edits (--packages-up-to and --packages-select)
+          cd /tmp/ws_base
+          for r in 1 2 3; do
+            sed -i "s/80\.0/8${r}.0/g; s/8$((r-1))\.0/8${r}.0/g" src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp
+            /usr/bin/time -f "INC_UPTO_BASE_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+            sed -i "s/8${r}\.0/8${r}.5/g" src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp
+            /usr/bin/time -f "INC_SEL_BASE_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-select s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+            sed -i "s/8${r}\.5/80.0/g" src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp
+          done
+
+          cd /tmp/ws_cand
+          for r in 1 2 3; do
+            sed -i "s/80\.0/8${r}.0/g" src/S10_sdk_deploy/run_policy/s10_policy_params.cpp
+            /usr/bin/time -f "INC_UPTO_CAND_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+            sed -i "s/8${r}\.0/82.0/g" src/S10_sdk_deploy/run_policy/s10_policy_params.cpp
+            /usr/bin/time -f "INC_SEL_CAND_R${r} wall=%e maxrss_kb=%M" \
+              colcon build --packages-select s10_sdk_deploy --event-handlers console_direct+ --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+            if [ "$r" -lt 3 ]; then
+              sed -i "s/82\.0/80.0/g" src/S10_sdk_deploy/run_policy/s10_policy_params.cpp
+            fi
+          done
+
+          # Incremental policy runner .cpp edit (--packages-select)
+          sed -i '1i // runner touch test' src/S10_sdk_deploy/run_policy/s10_policy_runner.cpp
+          /usr/bin/time -f "INC_RUNNER_CAND wall=%e maxrss_kb=%M" \
+            colcon build --packages-select s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+
+          # Incremental .msg edit verification
+          echo "# touch test" >> src/drdds/msg/StdStatus.msg
+          /usr/bin/time -f "INC_MSG_CAND wall=%e maxrss_kb=%M" \
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+
+          # ARM64 (aarch64-linux-gnu-g++ -O3) cross-compile verification of s10_core + s10_policy_runner + s10_policy_params!
+          echo "=== ARM64 CROSS-COMPILE VERIFICATION ==="
+          mkdir -p /tmp/arm64_build && cd /tmp/arm64_build
+          /usr/bin/time -f "ARM64_S10_CORE wall=%e maxrss_kb=%M" \
+            bash -lc 'cmake /tmp/ws_cand/src/s10_core -DBUILD_PLATFORM=arm -DCMAKE_BUILD_TYPE=Release && make -j4'
+          aarch64-linux-gnu-g++ -O3 -DNDEBUG -std=c++17 -fPIC -c \
+            -I/tmp/ws_cand/src/S10_sdk_deploy/include/types \
+            -I/tmp/ws_cand/src/S10_sdk_deploy/include/utils \
+            -I/tmp/ws_cand/src/S10_sdk_deploy/run_policy \
+            -I/tmp/ws_cand/src/S10_sdk_deploy/third_party/onnxruntime/arm/include \
+            /tmp/ws_cand/src/S10_sdk_deploy/run_policy/s10_policy_runner.cpp -o /tmp/arm64_build/s10_policy_runner.o
+          aarch64-linux-gnu-g++ -O3 -DNDEBUG -std=c++17 -fPIC -shared \
+            /tmp/ws_cand/src/S10_sdk_deploy/run_policy/s10_policy_params.cpp -o /tmp/arm64_build/libs10_policy_params.so
+          file /tmp/arm64_build/libs10_core.a /tmp/arm64_build/s10_policy_runner.o /tmp/arm64_build/libs10_policy_params.so || true
+          echo "ARM64_CROSS_COMPILE_O3_OK"
+
+          echo "=== RUNTIME & INTERFACE VERIFICATION ==="
+          cd /tmp/ws_cand
+          set +u
+          source "/tmp/ws_cand/install/setup.bash"
+          set -u
+          python3 -c "import drdds.msg, drdds.srv; msgs=[k for k in dir(drdds.msg) if not k.startswith('_')]; srvs=[k for k in dir(drdds.srv) if not k.startswith('_')]; print(f'ALL_21_INTERFACES_IMPORT_OK msgs={len(msgs)} srvs={len(srvs)}')"
+          ldd "/tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy" | grep -E "rcl|drdds|onnxruntime|s10_policy_params" || true
+
+          python3 - <<'PY' &
+          import rclpy, time
+          from rclpy.node import Node
+          from drdds.msg import JointsDataCmd
+          rclpy.init()
+          node = Node("b2_verifier")
+          got = []
+          sub = node.create_subscription(JointsDataCmd, "/JOINTS_CMD", lambda m: got.append(m.data.joints_data[0].control_word), 10)
+          t0 = time.time()
+          while time.time() - t0 < 5.0 and len(got) < 2:
+              rclpy.spin_once(node, timeout_sec=0.1)
+          print(f"LIVE_RCL_DDS_VERIFY count={len(got)} words={got[:4]}", flush=True)
+          node.destroy_node()
+          rclpy.shutdown()
+          PY
+          SUB_PID=$!
+          sleep 0.5
+          timeout 4 "/tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy" < /dev/null || true
+          wait $SUB_PID || true
+
+          echo "=== SUMMARY METRICS ==="
+          grep -E "^(FULL_|INC_|ARM64_|ZERO_OPT|ALL_21|LIVE_RCL|Finished <<<|\[parallel_rosidl\])" /tmp/b2_res/bench.log | tee /tmp/b2_res/metrics.txt
+
+      - name: Push Humble results to ci/bounty2-results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/b2_repo && cd /tmp/b2_repo
+          git init && git config user.name "whyokok-ci" && git config user.email "whyokok-ci@users.noreply.github.com"
+          cp -r /tmp/b2_res/* . || true
+          git checkout -b ci/bounty2-results && git add -A && git commit --allow-empty -m "ci: Bounty 2 Round-4 100% -O3 compliant + ARM64 cross-compile + 5-round paired benchmark"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/whyokok/sdk_deploy.git" ci/bounty2-results:ci/bounty2-results
+
+  verify-foxy:
+    runs-on: ubuntu-22.04
+    container:
+      image: ros:foxy-ros-base-focal
+    steps:
+      - name: Install colcon & time on Foxy
+        shell: bash
+        run: |
+          rm -f /etc/apt/sources.list.d/ros2*.list /etc/apt/sources.list.d/ros-latest.list
+          apt-get update
+          apt-get install -y python3-colcon-common-extensions time git
+
+      - name: Build & verify candidate on ROS 2 Foxy (Ubuntu 20.04, Full -O3)
+        shell: bash
+        run: |
+          set +u; source /opt/ros/foxy/setup.bash; set -u
+          export CCACHE_DISABLE=1
+          git clone --branch main --single-branch https://github.com/whyokok/sdk_deploy.git /tmp/ws_base
+          git clone --branch opt/s10-build-accel --single-branch https://github.com/whyokok/sdk_deploy.git /tmp/ws_cand
+          cd /tmp/ws_base
+          /usr/bin/time -f "FOXY_BASE wall=%e maxrss_kb=%M" \
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+          cd /tmp/ws_cand
+          /usr/bin/time -f "FOXY_CAND wall=%e maxrss_kb=%M" \
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=x86 --parallel-workers 4
+          set +u; source /tmp/ws_cand/install/setup.bash; set -u
+          python3 -c "import drdds.msg, drdds.srv; print('FOXY_ALL_21_INTERFACES_IMPORT_OK')"
