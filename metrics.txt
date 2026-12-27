@@ -1,0 +1,84 @@
+ZERO_OPT_DOWNGRADE_VERIFIED
+Finished <<< drdds [19.5s]
+Finished <<< s10_sdk_deploy [33.1s]
+FULL_BASE_R1 wall=52.96 maxrss_kb=1767616
+Finished <<< s10_core [5.09s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.584s collect=0.047s expand=0.959s total=1.886s
+Finished <<< drdds [6.93s]
+Finished <<< s10_sdk_deploy [2.44s]
+FULL_CAND_R1 wall=9.68 maxrss_kb=248488
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.8s]
+FULL_BASE_R2 wall=52.03 maxrss_kb=1767840
+Finished <<< s10_core [4.99s]
+[parallel_rosidl] gen=rosidl_generator_cpp batch=10 tasks=472 workers=4 parse=0.631s collect=0.035s expand=0.900s total=1.616s
+Finished <<< drdds [6.76s]
+Finished <<< s10_sdk_deploy [2.27s]
+FULL_CAND_R2 wall=9.34 maxrss_kb=250308
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.3s]
+FULL_BASE_R3 wall=51.47 maxrss_kb=1767896
+Finished <<< s10_core [5.63s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.615s collect=0.035s expand=0.933s total=1.664s
+Finished <<< drdds [6.84s]
+Finished <<< s10_sdk_deploy [2.48s]
+FULL_CAND_R3 wall=9.63 maxrss_kb=250372
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.7s]
+FULL_BASE_R4 wall=51.90 maxrss_kb=1767576
+Finished <<< s10_core [4.76s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.545s collect=0.035s expand=0.919s total=1.600s
+Finished <<< drdds [6.91s]
+Finished <<< s10_sdk_deploy [2.31s]
+FULL_CAND_R4 wall=9.53 maxrss_kb=249896
+Finished <<< drdds [19.2s]
+Finished <<< s10_sdk_deploy [32.4s]
+FULL_BASE_R5 wall=51.90 maxrss_kb=1767596
+Finished <<< s10_core [4.86s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.626s collect=0.034s expand=0.869s total=1.639s
+Finished <<< drdds [6.77s]
+Finished <<< s10_sdk_deploy [2.26s]
+FULL_CAND_R5 wall=9.34 maxrss_kb=250148
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [31.0s]
+INC_UPTO_BASE_R1 wall=31.74 maxrss_kb=1767668
+Finished <<< s10_sdk_deploy [31.1s]
+INC_SEL_BASE_R1 wall=31.46 maxrss_kb=1767708
+Finished <<< drdds [0.41s]
+Finished <<< s10_sdk_deploy [31.1s]
+INC_UPTO_BASE_R2 wall=31.88 maxrss_kb=1767612
+Finished <<< s10_sdk_deploy [31.2s]
+INC_SEL_BASE_R2 wall=31.49 maxrss_kb=1767664
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [31.2s]
+INC_UPTO_BASE_R3 wall=31.94 maxrss_kb=1767624
+Finished <<< s10_sdk_deploy [31.3s]
+INC_SEL_BASE_R3 wall=31.63 maxrss_kb=1768068
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [0.20s]
+INC_UPTO_CAND_R1 wall=0.94 maxrss_kb=40432
+Finished <<< s10_sdk_deploy [0.21s]
+INC_SEL_CAND_R1 wall=0.52 maxrss_kb=40252
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [0.21s]
+INC_UPTO_CAND_R2 wall=0.95 maxrss_kb=40688
+Finished <<< s10_sdk_deploy [0.22s]
+INC_SEL_CAND_R2 wall=0.53 maxrss_kb=40560
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.44s]
+Finished <<< s10_sdk_deploy [0.20s]
+INC_UPTO_CAND_R3 wall=0.95 maxrss_kb=40760
+Finished <<< s10_sdk_deploy [0.22s]
+INC_SEL_CAND_R3 wall=0.53 maxrss_kb=40180
+Finished <<< s10_sdk_deploy [1.39s]
+INC_RUNNER_CAND wall=1.70 maxrss_kb=147692
+Finished <<< s10_core [0.14s]
+Finished <<< drdds [4.45s]
+Finished <<< s10_sdk_deploy [0.91s]
+INC_MSG_CAND wall=5.67 maxrss_kb=115284
+ARM64_S10_CORE wall=4.42 maxrss_kb=275380
+ARM64_CROSS_COMPILE_O3_OK
+ALL_21_INTERFACES_IMPORT_OK msgs=20 srvs=1
+LIVE_RCL_DDS_VERIFY count=2 words=[1, 17]

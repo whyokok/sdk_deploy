@@ -1,0 +1,496 @@
+CPU count: 4
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+NUMA node0 CPU(s):                       0-3
+=== COMPLIANCE FLAG AUDIT ===
+ZERO_OPT_DOWNGRADE_VERIFIED
+Starting >>> drdds
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+---
+Finished <<< drdds [19.5s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [33.1s]
+
+Summary: 2 packages finished [52.8s]
+  1 package had stderr output: drdds
+FULL_BASE_R1 wall=52.96 maxrss_kb=1767616
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [5.09s]
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.584s collect=0.047s expand=0.959s total=1.886s
+---
+Finished <<< drdds [6.93s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [2.44s]
+
+Summary: 3 packages finished [9.51s]
+  1 package had stderr output: drdds
+FULL_CAND_R1 wall=9.68 maxrss_kb=248488
+Starting >>> drdds
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+---
+Finished <<< drdds [18.9s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [32.8s]
+
+Summary: 2 packages finished [51.9s]
+  1 package had stderr output: drdds
+FULL_BASE_R2 wall=52.03 maxrss_kb=1767840
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [4.99s]
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+[parallel_rosidl] gen=rosidl_generator_cpp batch=10 tasks=472 workers=4 parse=0.631s collect=0.035s expand=0.900s total=1.616s
+---
+Finished <<< drdds [6.76s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [2.27s]
+
+Summary: 3 packages finished [9.18s]
+  1 package had stderr output: drdds
+FULL_CAND_R2 wall=9.34 maxrss_kb=250308
+Starting >>> drdds
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+---
+Finished <<< drdds [18.9s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [32.3s]
+
+Summary: 2 packages finished [51.3s]
+  1 package had stderr output: drdds
+FULL_BASE_R3 wall=51.47 maxrss_kb=1767896
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [5.63s]
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.615s collect=0.035s expand=0.933s total=1.664s
+---
+Finished <<< drdds [6.84s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [2.48s]
+
+Summary: 3 packages finished [9.46s]
+  1 package had stderr output: drdds
+FULL_CAND_R3 wall=9.63 maxrss_kb=250372
+Starting >>> drdds
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+---
+Finished <<< drdds [18.9s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [32.7s]
+
+Summary: 2 packages finished [51.7s]
+  1 package had stderr output: drdds
+FULL_BASE_R4 wall=51.90 maxrss_kb=1767576
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [4.76s]
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.545s collect=0.035s expand=0.919s total=1.600s
+---
+Finished <<< drdds [6.91s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [2.31s]
+
+Summary: 3 packages finished [9.37s]
+  1 package had stderr output: drdds
+FULL_CAND_R4 wall=9.53 maxrss_kb=249896
+Starting >>> drdds
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+---
+Finished <<< drdds [19.2s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [32.4s]
+
+Summary: 2 packages finished [51.7s]
+  1 package had stderr output: drdds
+FULL_BASE_R5 wall=51.90 maxrss_kb=1767596
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [4.86s]
+--- stderr: drdds
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_PLATFORM
+
+
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.626s collect=0.034s expand=0.869s total=1.639s
+---
+Finished <<< drdds [6.77s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [2.26s]
+
+Summary: 3 packages finished [9.18s]
+  1 package had stderr output: drdds
+FULL_CAND_R5 wall=9.34 maxrss_kb=250148
+Starting >>> drdds
+Finished <<< drdds [0.43s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.0s]
+
+Summary: 2 packages finished [31.6s]
+INC_UPTO_BASE_R1 wall=31.74 maxrss_kb=1767668
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.1s]
+
+Summary: 1 package finished [31.3s]
+INC_SEL_BASE_R1 wall=31.46 maxrss_kb=1767708
+Starting >>> drdds
+Finished <<< drdds [0.41s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.1s]
+
+Summary: 2 packages finished [31.7s]
+INC_UPTO_BASE_R2 wall=31.88 maxrss_kb=1767612
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.2s]
+
+Summary: 1 package finished [31.3s]
+INC_SEL_BASE_R2 wall=31.49 maxrss_kb=1767664
+Starting >>> drdds
+Finished <<< drdds [0.43s]
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.2s]
+
+Summary: 2 packages finished [31.8s]
+INC_UPTO_BASE_R3 wall=31.94 maxrss_kb=1767624
+Starting >>> s10_sdk_deploy
+[Processing: s10_sdk_deploy]
+Finished <<< s10_sdk_deploy [31.3s]
+
+Summary: 1 package finished [31.5s]
+INC_SEL_BASE_R3 wall=31.63 maxrss_kb=1768068
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.20s]
+
+Summary: 3 packages finished [0.77s]
+INC_UPTO_CAND_R1 wall=0.94 maxrss_kb=40432
+Starting >>> s10_sdk_deploy
+Consolidate compiler generated dependencies of target s10_policy_params
+[ 16%] Building CXX object CMakeFiles/s10_policy_params.dir/run_policy/s10_policy_params.cpp.o
+[ 33%] Built target s10_entry_obj
+[ 50%] Built target s10_policy_hot_obj
+[ 66%] Built target s10_ros2_transport_obj
+[ 83%] Linking CXX shared library libs10_policy_params.so
+[ 83%] Built target s10_policy_params
+[100%] Built target rl_deploy
+-- Install configuration: "Release"
+-- Installing: /tmp/ws_cand/install/s10_sdk_deploy/lib/libs10_policy_params.so
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/package_run_dependencies/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/parent_prefix_path/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.bash
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.zsh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.dsv
+-- Installing: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/packages/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig-version.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.xml
+Finished <<< s10_sdk_deploy [0.21s]
+
+Summary: 1 package finished [0.36s]
+INC_SEL_CAND_R1 wall=0.52 maxrss_kb=40252
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.21s]
+
+Summary: 3 packages finished [0.78s]
+INC_UPTO_CAND_R2 wall=0.95 maxrss_kb=40688
+Starting >>> s10_sdk_deploy
+Consolidate compiler generated dependencies of target s10_policy_params
+[ 16%] Building CXX object CMakeFiles/s10_policy_params.dir/run_policy/s10_policy_params.cpp.o
+[ 33%] Built target s10_ros2_transport_obj
+[ 50%] Built target s10_policy_hot_obj
+[ 66%] Built target s10_entry_obj
+[ 83%] Linking CXX shared library libs10_policy_params.so
+[ 83%] Built target s10_policy_params
+[100%] Built target rl_deploy
+-- Install configuration: "Release"
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/lib/libs10_policy_params.so
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/package_run_dependencies/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/parent_prefix_path/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.bash
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.zsh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.dsv
+-- Installing: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/packages/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig-version.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.xml
+Finished <<< s10_sdk_deploy [0.22s]
+
+Summary: 1 package finished [0.36s]
+INC_SEL_CAND_R2 wall=0.53 maxrss_kb=40560
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.44s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.20s]
+
+Summary: 3 packages finished [0.78s]
+INC_UPTO_CAND_R3 wall=0.95 maxrss_kb=40760
+Starting >>> s10_sdk_deploy
+Consolidate compiler generated dependencies of target s10_policy_params
+[ 16%] Building CXX object CMakeFiles/s10_policy_params.dir/run_policy/s10_policy_params.cpp.o
+[ 50%] Built target s10_entry_obj
+[ 50%] Built target s10_policy_hot_obj
+[ 66%] Built target s10_ros2_transport_obj
+[ 83%] Linking CXX shared library libs10_policy_params.so
+[ 83%] Built target s10_policy_params
+[100%] Built target rl_deploy
+-- Install configuration: "Release"
+-- Installing: /tmp/ws_cand/install/s10_sdk_deploy/lib/libs10_policy_params.so
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/package_run_dependencies/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/parent_prefix_path/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/ament_prefix_path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/environment/path.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.bash
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.sh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.zsh
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/local_setup.dsv
+-- Installing: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.dsv
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/ament_index/resource_index/packages/s10_sdk_deploy
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/cmake/s10_sdk_deployConfig-version.cmake
+-- Up-to-date: /tmp/ws_cand/install/s10_sdk_deploy/share/s10_sdk_deploy/package.xml
+Finished <<< s10_sdk_deploy [0.22s]
+
+Summary: 1 package finished [0.37s]
+INC_SEL_CAND_R3 wall=0.53 maxrss_kb=40180
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [1.39s]
+
+Summary: 1 package finished [1.53s]
+INC_RUNNER_CAND wall=1.70 maxrss_kb=147692
+Starting >>> drdds
+Starting >>> s10_core
+Finished <<< s10_core [0.14s]
+Finished <<< drdds [4.45s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.91s]
+
+Summary: 3 packages finished [5.50s]
+INC_MSG_CAND wall=5.67 maxrss_kb=115284
+=== ARM64 CROSS-COMPILE VERIFICATION ===
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/aarch64-linux-gnu-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/arm64_build
+[ 20%] Building CXX object CMakeFiles/s10_core_fsm_obj.dir/Unity/unity_0_cxx.cxx.o
+[ 60%] Building CXX object CMakeFiles/s10_core_math_obj.dir/Unity/unity_0_cxx.cxx.o
+[ 60%] Building CXX object CMakeFiles/s10_core_io_obj.dir/Unity/unity_0_cxx.cxx.o
+[ 80%] Building CXX object CMakeFiles/s10_core_gamepad_obj.dir/Unity/unity_0_cxx.cxx.o
+[ 80%] Built target s10_core_gamepad_obj
+[ 80%] Built target s10_core_math_obj
+[ 80%] Built target s10_core_fsm_obj
+[ 80%] Built target s10_core_io_obj
+[100%] Linking CXX static library libs10_core.a
+[100%] Built target s10_core
+ARM64_S10_CORE wall=4.42 maxrss_kb=275380
+/__w/_temp/3e8b9401-a16e-48f9-85a0-66d73ef7e19a.sh: line 74: file: command not found
+ARM64_CROSS_COMPILE_O3_OK
+=== RUNTIME & INTERFACE VERIFICATION ===
+ALL_21_INTERFACES_IMPORT_OK msgs=20 srvs=1
+	librcl.so => /opt/ros/humble/lib/librcl.so (0x00007faf7c210000)
+	libs10_policy_params.so => /tmp/ws_cand/install/s10_sdk_deploy/lib/s10_sdk_deploy/../libs10_policy_params.so (0x00007faf7c20b000)
+	libonnxruntime.so.1 => /tmp/ws_cand/src/S10_sdk_deploy/third_party/onnxruntime/x86/lib/libonnxruntime.so.1 (0x00007faf7adf3000)
+	libdrdds__rosidl_typesupport_c.so => /tmp/ws_cand/install/drdds/lib/libdrdds__rosidl_typesupport_c.so (0x00007faf7abaa000)
+	libdrdds__rosidl_generator_c.so => /tmp/ws_cand/install/drdds/lib/libdrdds__rosidl_generator_c.so (0x00007faf7ab8e000)
+	librcl_yaml_param_parser.so => /opt/ros/humble/lib/librcl_yaml_param_parser.so (0x00007faf7a80e000)
+	librcl_logging_spdlog.so => /opt/ros/humble/lib/librcl_logging_spdlog.so (0x00007faf7a7f7000)
+	librcl_interfaces__rosidl_typesupport_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so (0x00007faf7a7e9000)
+	librcl_interfaces__rosidl_generator_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so (0x00007faf7a7cd000)
+	librcl_logging_interface.so => /opt/ros/humble/lib/librcl_logging_interface.so (0x00007faf7a69f000)
+Motion State Feedback
+State Machine Start Running
+[KeyboardInterface] Initialized with multi-key support
+S10 is using Ecan Hardware Interface
+ResetJointError publish!! 
+
+ResetJointError publish!! 
+
+LIVE_RCL_DDS_VERIFY count=2 words=[1, 17]
+ResetJointError publish!! 
+
+ResetJointError publish!! 
+
+[S10PolicyRunner] policy=s10_policy kp=[82, 82, 82, 0] kd=[2, 2, 2, 0.8]
+=== SUMMARY METRICS ===
+ZERO_OPT_DOWNGRADE_VERIFIED
+Finished <<< drdds [19.5s]
+Finished <<< s10_sdk_deploy [33.1s]
+FULL_BASE_R1 wall=52.96 maxrss_kb=1767616
+Finished <<< s10_core [5.09s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.584s collect=0.047s expand=0.959s total=1.886s
+Finished <<< drdds [6.93s]
+Finished <<< s10_sdk_deploy [2.44s]
+FULL_CAND_R1 wall=9.68 maxrss_kb=248488
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.8s]
+FULL_BASE_R2 wall=52.03 maxrss_kb=1767840
+Finished <<< s10_core [4.99s]
+[parallel_rosidl] gen=rosidl_generator_cpp batch=10 tasks=472 workers=4 parse=0.631s collect=0.035s expand=0.900s total=1.616s
+Finished <<< drdds [6.76s]
+Finished <<< s10_sdk_deploy [2.27s]
+FULL_CAND_R2 wall=9.34 maxrss_kb=250308
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.3s]
+FULL_BASE_R3 wall=51.47 maxrss_kb=1767896
+Finished <<< s10_core [5.63s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.615s collect=0.035s expand=0.933s total=1.664s
+Finished <<< drdds [6.84s]
+Finished <<< s10_sdk_deploy [2.48s]
+FULL_CAND_R3 wall=9.63 maxrss_kb=250372
+Finished <<< drdds [18.9s]
+Finished <<< s10_sdk_deploy [32.7s]
+FULL_BASE_R4 wall=51.90 maxrss_kb=1767576
+Finished <<< s10_core [4.76s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.545s collect=0.035s expand=0.919s total=1.600s
+Finished <<< drdds [6.91s]
+Finished <<< s10_sdk_deploy [2.31s]
+FULL_CAND_R4 wall=9.53 maxrss_kb=249896
+Finished <<< drdds [19.2s]
+Finished <<< s10_sdk_deploy [32.4s]
+FULL_BASE_R5 wall=51.90 maxrss_kb=1767596
+Finished <<< s10_core [4.86s]
+[parallel_rosidl] gen=rosidl_generator_c batch=10 tasks=472 workers=4 parse=0.626s collect=0.034s expand=0.869s total=1.639s
+Finished <<< drdds [6.77s]
+Finished <<< s10_sdk_deploy [2.26s]
+FULL_CAND_R5 wall=9.34 maxrss_kb=250148
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [31.0s]
+INC_UPTO_BASE_R1 wall=31.74 maxrss_kb=1767668
+Finished <<< s10_sdk_deploy [31.1s]
+INC_SEL_BASE_R1 wall=31.46 maxrss_kb=1767708
+Finished <<< drdds [0.41s]
+Finished <<< s10_sdk_deploy [31.1s]
+INC_UPTO_BASE_R2 wall=31.88 maxrss_kb=1767612
+Finished <<< s10_sdk_deploy [31.2s]
+INC_SEL_BASE_R2 wall=31.49 maxrss_kb=1767664
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [31.2s]
+INC_UPTO_BASE_R3 wall=31.94 maxrss_kb=1767624
+Finished <<< s10_sdk_deploy [31.3s]
+INC_SEL_BASE_R3 wall=31.63 maxrss_kb=1768068
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [0.20s]
+INC_UPTO_CAND_R1 wall=0.94 maxrss_kb=40432
+Finished <<< s10_sdk_deploy [0.21s]
+INC_SEL_CAND_R1 wall=0.52 maxrss_kb=40252
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.43s]
+Finished <<< s10_sdk_deploy [0.21s]
+INC_UPTO_CAND_R2 wall=0.95 maxrss_kb=40688
+Finished <<< s10_sdk_deploy [0.22s]
+INC_SEL_CAND_R2 wall=0.53 maxrss_kb=40560
+Finished <<< s10_core [0.17s]
+Finished <<< drdds [0.44s]
+Finished <<< s10_sdk_deploy [0.20s]
+INC_UPTO_CAND_R3 wall=0.95 maxrss_kb=40760
+Finished <<< s10_sdk_deploy [0.22s]
+INC_SEL_CAND_R3 wall=0.53 maxrss_kb=40180
+Finished <<< s10_sdk_deploy [1.39s]
+INC_RUNNER_CAND wall=1.70 maxrss_kb=147692
+Finished <<< s10_core [0.14s]
+Finished <<< drdds [4.45s]
+Finished <<< s10_sdk_deploy [0.91s]
+INC_MSG_CAND wall=5.67 maxrss_kb=115284
+ARM64_S10_CORE wall=4.42 maxrss_kb=275380
+ARM64_CROSS_COMPILE_O3_OK
+ALL_21_INTERFACES_IMPORT_OK msgs=20 srvs=1
+LIVE_RCL_DDS_VERIFY count=2 words=[1, 17]
